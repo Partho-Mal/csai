@@ -9,19 +9,21 @@ import { AppHeader } from "@/components/app-header";
 
 export default function DashboardPage() {
   return (
-    <DashboardShell>
-      <AppHeader>
-        
-      </AppHeader>
-      <DashboardHeader heading="Security Dashboard" text="Monitor and manage your security posture in real-time." />
+    <DashboardShell header={<AppHeader />}>
+      
+      <DashboardHeader 
+        heading="Security Dashboard" 
+        text="Monitor and manage your security posture in real-time." 
+      />
+
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        
         <SecurityOverview className="lg:col-span-2" />
         <SecurityAlerts />
         <SystemHealth className="md:col-span-2 lg:col-span-1" />
         <RecentThreats className="lg:col-span-2" />
         <ActivityLog className="md:col-span-2 lg:col-span-3" />
       </div>
+
     </DashboardShell>
-  );
+  )
 }

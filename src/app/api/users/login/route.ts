@@ -1,29 +1,40 @@
 //src/app/api/users/login/route.ts
 
-import {connect} from "@/dbConfig/dbConfig";
-import User from "@/models/userModel";
+// import {connect} from "@/dbConfig/dbConfig";
+// import User from "@/models/userModel";
+// import { NextRequest, NextResponse } from "next/server";
+// import bcryptjs from "bcryptjs";
+// import jwt from "jsonwebtoken";
+
+// connect()
+
 import { NextRequest, NextResponse } from "next/server";
-import bcryptjs from "bcryptjs";
-import jwt from "jsonwebtoken";
 
-connect()
+export async function POST(request: NextRequest) {
+  try {
+    const response = NextResponse.json({
+      message: "Login successful",
+      success: true,
+      token: "demo-token",
+      user: {
+        email: "demo@gmail.com",
+        username: "Demo User"
+      }
+    });
 
+    // Set cookie so middleware can detect login
+    response.cookies.set("token", "demo-token", {
+      httpOnly: false,
+      path: "/"
+    });
 
-export async function POST(request: NextRequest){
-    try {
-        return NextResponse.json({
-            message: "Login successful",
-            success: true,
-            token: "demo-token",
-            user: {
-                email: "demo@gmail.com",
-                username: "Demo User"
-            }
-        })
-    } catch (error:any) {
-        return NextResponse.json({error: error.message}, {status: 500})
-    }
+    return response;
+
+  } catch (error: any) {
+    return NextResponse.json({ error: error.message }, { status: 500 });
+  }
 }
+
 
 
 // export async function POST(request: NextRequest){

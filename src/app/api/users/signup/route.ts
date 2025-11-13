@@ -1,28 +1,34 @@
 // src/app/api/users/signup/route.ts
 
-import { connect } from "@/dbConfig/dbConfig";
-import User from "@/models/userModel";
-import { NextRequest, NextResponse } from "next/server";
-import bcryptjs from "bcryptjs";
-import { sendEmail } from "@/helpers/mailer";
+import { NextResponse } from "next/server";
 
-connect();
+export async function POST() {
 
-export async function POST(request: NextRequest){
-    try {
-        return NextResponse.json({
-            message: "User created successfully",
-            success: true,
-            user: {
-                username: "Demo User",
-                email: "demo@gmail.com"
-            }
-        })
-    } catch (error:any) {
-        return NextResponse.json({error: error.message}, {status: 500})
+  const response = NextResponse.json({
+    message: "Signup successful",
+    success: true,
+    user: {
+      username: "Demo User",
+      email: "demo@gmail.com"
     }
+  });
+
+  response.cookies.set("token", "demo-token", {
+    httpOnly: false,
+    path: "/"
+  });
+
+  return response;
 }
 
+
+// import { connect } from "@/dbConfig/dbConfig";
+// import User from "@/models/userModel";
+// import { NextRequest, NextResponse } from "next/server";
+// import bcryptjs from "bcryptjs";
+// import { sendEmail } from "@/helpers/mailer";
+
+// connect();
 
 // export async function POST(request: NextRequest) {
 //     try {
