@@ -1,8 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import AppSidebar from "./app-sidebar"; 
-import AppHeader from "./app-header";  
+import { AppSidebar } from "./app-sidebar"; 
+import { AppHeader } from "./app-header";   
 
 export function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
