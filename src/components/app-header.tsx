@@ -39,7 +39,7 @@ export function AppHeader() {
       if (!res.ok) throw new Error("Logout failed");
   
       setUser(null); // Clear user state
-      router.push("/login"); // Redirect to login page
+      router.push("/"); // Redirect to login page
     } catch (error) {
       console.error("Logout failed:", error);
     }
